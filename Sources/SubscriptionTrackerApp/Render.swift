@@ -165,6 +165,7 @@ struct Icon: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 185, style: .continuous))
                 .frame(width: 824, height: 824)
+                .compositingGroup()
                 .shadow(color: .black.opacity(0.3), radius: 18, y: 12)
         }
         .frame(width: 1024, height: 1024)

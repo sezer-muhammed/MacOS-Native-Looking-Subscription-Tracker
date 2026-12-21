@@ -28,7 +28,7 @@ enum Example {
             item("Disney+", "Standard", 9.99, currency: "EUR", days: 17),
             item("Strava", "Subscription", 11.99, days: 20),
             item("Figma", "Professional", 15, .cancelled, days: 23),
-            item("Medium", "Member", 5, days: 26),
+            item("Headspace", "Annual", 69.99, days: 26, yearly: true),
             item("Dropbox", "Plus", 119.88, days: 96, yearly: true),
             item("1Password", "Families", 59.88, days: 190, yearly: true),
             item("Nintendo Switch Online", "Individual", 19.99, days: 320, yearly: true),
