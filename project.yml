@@ -1,0 +1,79 @@
+# Xcode project for the app and its widget extension: `xcodegen` writes SubscriptionTracker.xcodeproj from this file.
+#
+# Two ways to sign, picked with ENTITLEMENTS_SUFFIX:
+# - signed with your Apple team (scripts/install.sh): the app and widget share an App Group container;
+# - unsigned (the GitHub release, scripts/build-unsigned.sh): ENTITLEMENTS_SUFFIX=-Unsigned and APP_GROUP is empty,
+#   and the sandboxed widget reads the app's folder through a read-only exception instead.
+name: SubscriptionTracker
+options:
+  bundleIdPrefix: com.sezer
+  deploymentTarget:
+    macOS: "15.0"
+packages:
+  SubscriptionTracker:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # The app group must start with the signing team's ID on macOS.
+    APP_GROUP: $(TeamIdentifierPrefix)com.sezer.subscriptiontracker
+    ENTITLEMENTS_SUFFIX: ""
+targets:
+  SubscriptionTracker:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/SubscriptionTrackerApp
+      - path: App/AppIcon.icns
+        buildPhase: resources
+    dependencies:
+      - package: SubscriptionTracker
+        product: SubscriptionsCore
+      - package: SubscriptionTracker
+        product: SubscriptionsUI
+      - target: SubscriptionTrackerWidgets
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Subscription Tracker
+        CFBundleIconFile: AppIcon
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.finance
+        NSHumanReadableCopyright: MIT License
+        CFBundleURLTypes:
+          - CFBundleURLName: com.sezer.subscriptiontracker
+            CFBundleURLSchemes: [subscriptiontracker]
+        AppGroup: $(APP_GROUP)
+    settings:
+      base:
+        PRODUCT_NAME: Subscription Tracker
+        PRODUCT_BUNDLE_IDENTIFIER: com.sezer.subscriptiontracker
+        CODE_SIGN_ENTITLEMENTS: App/SubscriptionTracker$(ENTITLEMENTS_SUFFIX).entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+  SubscriptionTrackerWidgets:
+    type: app-extension
+    platform: macOS
+    sources: [Widgets]
+    dependencies:
+      - package: SubscriptionTracker
+        product: SubscriptionsCore
+      - package: SubscriptionTracker
+        product: SubscriptionsUI
+    info:
+      path: App/Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: Subscription Tracker
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroup: $(APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sezer.subscriptiontracker.widgets
+        CODE_SIGN_ENTITLEMENTS: App/Widgets$(ENTITLEMENTS_SUFFIX).entitlements
+        ENABLE_HARDENED_RUNTIME: YES

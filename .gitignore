@@ -1,0 +1,8 @@
+.build/
+build/
+.DS_Store
+*.xcodeproj
+.swiftpm/
+App/Info.plist
+App/Widgets-Info.plist
+App/icon-1024.png

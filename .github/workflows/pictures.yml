@@ -1,0 +1,23 @@
+name: Pictures
+# Draws the README pictures and the app icon from code with made-up data, and uploads them. Run it by hand from the
+# Actions tab after changing how the widget or editor looks, then commit the files from the artifact.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+      - name: Draw
+        run: ./scripts/render-pictures.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: |
+            docs/images/
+            App/AppIcon.icns
+            App/icon-1024.png
