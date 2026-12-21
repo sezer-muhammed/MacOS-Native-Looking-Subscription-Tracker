@@ -10,7 +10,7 @@ rm -rf build/unsigned dist
 xcodebuild -project SubscriptionTracker.xcodeproj -scheme SubscriptionTracker -configuration Release \
   -derivedDataPath build/unsigned -destination 'generic/platform=macOS' \
   MARKETING_VERSION="$VERSION" ENTITLEMENTS_SUFFIX=-Unsigned APP_GROUP= ENABLE_HARDENED_RUNTIME=NO \
-  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
+  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
   build
 APP="build/unsigned/Build/Products/Release/Subscription Tracker.app"
 [ -d "$APP/Contents/PlugIns/SubscriptionTrackerWidgets.appex" ] || { echo "Build failed: no widget in the app." >&2; exit 1; }

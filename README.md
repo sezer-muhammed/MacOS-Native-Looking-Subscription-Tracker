@@ -27,8 +27,8 @@ All pictures use made-up subscriptions and are drawn from code (see [Pictures](#
   - *Free*: listed, but not counted.
 - **Logos found for you** from the [Simple Icons](https://simpleicons.org) set, with the App Store icon or the site's icon
   (for names such as `example.com`) when the set has none. You can also choose any picture.
-- **Three sizes**: large (2 × 2), extra large (4 × 2, two columns) and, on macOS 27 or later, tall (2 × 4). Light, dark and
-  tinted desktops all work.
+- **Two or three sizes**: large (2 × 2) and extra large (4 × 2, two columns); on macOS 27 a build made with Xcode 27 also
+  offers tall (2 × 4). Light and dark desktops both work.
 - **Manual entry, no accounts.** Nothing is read from your bank or e-mail. You type in what you pay for, once.
 
 ## Install

@@ -28,6 +28,14 @@ jobs:
           /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "/Applications/Subscription Tracker.app"
           sleep 5
           pluginkit -m -v -i com.sezer.subscriptiontracker.widgets || true
+      - name: Check that the app starts and stays up
+        run: |
+          "/Applications/Subscription Tracker.app/Contents/MacOS/Subscription Tracker" &
+          PID=$!
+          sleep 10
+          kill -0 "$PID"
+          kill "$PID"
+          ls -la "$HOME/Library/Application Support/Subscription Tracker/"
       - uses: actions/upload-artifact@v4
         with:
           name: Subscription-Tracker-unsigned
