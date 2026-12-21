@@ -25,14 +25,19 @@ struct SubscriptionsTimeline: TimelineProvider {
     }
 }
 
-/// Large and extra large everywhere; the tall two-by-four size exists from macOS 27.
+/// Large and extra large everywhere; the tall two-by-four size exists from macOS 27 and needs Xcode 27 (Swift 6.4) to build.
+/// A build made with Xcode 26, such as the GitHub release, offers the first two only.
 var families: [WidgetFamily] {
+    #if compiler(>=6.4)
     if #available(macOS 27.0, *) { return [.systemLarge, .systemExtraLarge, .systemExtraLargePortrait] }
+    #endif
     return [.systemLarge, .systemExtraLarge]
 }
 
 func size(of family: WidgetFamily) -> WidgetSize {
+    #if compiler(>=6.4)
     if #available(macOS 27.0, *), family == .systemExtraLargePortrait { return .tall }
+    #endif
     return family == .systemExtraLarge ? .extraLarge : .large
 }
 
